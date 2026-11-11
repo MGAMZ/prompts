@@ -14,7 +14,7 @@ dBCI项目是一个面向脑机接口领域数据的平台、软件、生态开�
 - 临析ReferenceCode Linxi-ReferenceCode：用于开发临析的参考代码仓库
 - 临畴 Linchou：数据共享平台
 - 临策 Lince：算法竞赛
-- 临枢数据契约 LinshuFormat：LinshuFile数据契约的定义与程序实现
+- 临枢数据契约 LinxiFormat：LinxiFile数据契约的定义与程序实现
 - dBCI-Contexts：dBCI项目的上下文仓库，包含了项目的上下文信息，亦包含一些论文撰写的工作
 
 ## 开发规范
