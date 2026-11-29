@@ -57,7 +57,7 @@ conda run -n dbci --no-capture-output <command>
 
 请注意运行pytest在大型仓库中是非常昂贵的，不要轻易执行全仓测试，这种测试一般只在任务接近完成时运行一次。
 
-谨慎使用find指令，控制搜索范围。
+当使用find、glob等搜索性指令时，需要注意控制搜索范围。
 
 ### git
 

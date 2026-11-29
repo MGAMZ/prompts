@@ -19,6 +19,7 @@
 - 不常见的缩写、无法在临近上下文中明确语义的缩写。
 - 使用括号对语句进行补充
 - 高度缩写化行话表达。
+- 修改 HACK XXX TODO FIXME 等全大写敏感符号及其指代的注释内容（这些内容通常是由用户编写指定的）
 
 ### 例外
 
@@ -38,6 +39,8 @@ query 侧计数矩阵与行为序列写入根容器 `binned_spikes` / `behavior_
 """
 简化后：
 """读取赛题 NWB 至临析内部表示的载入算子"""
+
+> 该例子的意思是：以平白文本表述的长段文字，他们应当被简化甚至删除。如果是组织有序的分块注释（比如Modified Keys、Returns、Add Attributes等），则不应当删除。
 
 原本：
 ```python
@@ -70,9 +73,8 @@ class DriftVocabulary:
 
 ### 形状
 
-- 函数 docstring 为一行目的短语加 `Args` 小节。
-- `Args` 不重复签名已有的类型注解。
-- 不设 `Returns` 与 `Raises` 小节，仅在返回值语义无法从类型注解与类定义恢复、或抛错条件无法从代码一眼看出时引入。
+- 函数 docstring 为一行目的短语加 `Args` / `Parameters` 小节。
+- 不设 `Raises` 小节，仅在返回值语义无法从类型注解与类定义恢复、或抛错条件无法从代码一眼看出时引入。
 - 结果载体 dataclass 的 docstring 为一句定性，字段名即说明。字段出现 None 的退化分支，只要构造点唯一且分支紧邻函数开头，就写不进 docstring。
 
 ### 案例
@@ -85,12 +87,20 @@ def head_refit(source_model: SVC, support: LabeledFeatures, x_query: np.ndarray)
 
     Args
     ----
-    source_model :
+    source_model: SVC
         冻结的源线性 SVC。
-    support :
+    support: LabeledFeatures
         校准用带标签特征。
-    x_query :
+    x_query: np.ndarray
         目标特征。
+    
+    Modified Keys（若有）
+    -------------------
+    ...
+
+    Returns(若有)
+    ------------
+    ...
     """
 ```
 
